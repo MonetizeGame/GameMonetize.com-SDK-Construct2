@@ -9,11 +9,11 @@ This repository contains the GameMonetize.com SDK for HTML5 Construct 2 games. T
 
 
 <b>For Construct 3, please visit:</b></br>
-<a href="https://drive.google.com/file/d/1qwhm5drPwjzdWMc01qH-NQzTJmINGudG/">Download the plugin</a> or visit <a href="https://www.construct.net/en/make-games/addons/448/gamemonetize-com-sdk">Construct 3 Addons here</a>
+<a href="https://github.com/MonetizeGame/GameMonetize.com-SDK-Construct3/releases/latest">Download the plugin</a> or visit <a href="https://www.construct.net/en/make-games/addons/448/gamemonetize-com-sdk">Construct 3 Addons here</a>
 
 # STEP 1:
-<a href="https://drive.google.com/file/d/13l-YeEqS733TK48aQR193BCDe9-4fS2V/">Download the plugin</a> and extract the file to C:\Program Files\Construct 2\exporters\html5\plugins
-<p>Download here: <a href="https://drive.google.com/file/d/13l-YeEqS733TK48aQR193BCDe9-4fS2V/">https://drive.google.com/file/d/13l-YeEqS733TK48aQR193BCDe9-4fS2V/</a></p>
+<a href="https://github.com/MonetizeGame/GameMonetize.com-SDK-Construct2/releases/latest">Download the plugin (latest release, .zip)</a> and extract the file to C:\Program Files\Construct 2\exporters\html5\plugins
+<p>Download here: <a href="https://github.com/MonetizeGame/GameMonetize.com-SDK-Construct2/releases/latest">https://github.com/MonetizeGame/GameMonetize.com-SDK-Construct2/releases/latest</a></p>
 
 # STEP 2:
 Select the new plugin within Construct 2 by right-clicking on Object Types and insert your gameId in the properties tab.
@@ -41,6 +41,24 @@ You can now call the 'Show Banner' action - whenever and as often as you want. W
 
 # TIP: Pause/Resume events
 Add events for pause and resume game. You have to stop your game and mute all sound & music when you see an advertisement.
+
+# Rewarded ads
+The GameMonetize SDK now has rewarded ads: the player chooses to watch a video ad for a reward (coins, an extra life, a hint), and the reward is given only when the ad was watched to the end.
+Rewarded ads are in the plugin since version 1.1 ([download Construct2_Plugin_GameMonetize-1.1.zip](https://github.com/MonetizeGame/GameMonetize.com-SDK-Construct2/releases/latest)). They are in the "Rewarded ads" group:
+- **Action "Show rewarded ad"**: use it in a touch or click event (for example Touch: On tap object, or Mouse: On click). Rewarded ads only start from a player's tap or click.
+- **Trigger "On rewarded ad watched"**: the player watched the whole ad. Give the reward here.
+- **Trigger "On rewarded ad not watched"**: no reward (the ad was skipped, closed or not available).
+- **Condition "Is rewarded ad ready"**: show your "Watch an ad for a reward" button only when it is true.
+- **Expression `RewardedReason`**: why the last rewarded ad ended: `completed`, `skipped`, `no_ad`, `timeout`, `no_click`, `limit`, `busy`, `bot`, `not_ready` or `disabled`.
+
+Example event sheet:
+```
+Touch: On tap RewardButton        -> GameMonetize: Show rewarded ad
+GameMonetize: On rewarded ad watched -> Add 100 to Coins
+GameMonetize: On rewarded ad not watched -> Text: Set text to "No reward: " & GameMonetize.RewardedReason
+```
+
+The game pauses and resumes with the same pause / resume events as every ad. Up to 20 rewarded ads per player per hour.
 
 # FAQ
 <h2>How to upload a game files?</h2>
