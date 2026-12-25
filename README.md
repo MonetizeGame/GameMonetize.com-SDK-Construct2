@@ -2,6 +2,9 @@
 <img src="https://gamemonetize.com/images/construct2logo.png" width="100" alt="" data-canonical-src="https://gamemonetize.com/images/construct2logo.png">
 
 # GameMonetize.com-SDK Construct 2
+
+> **Legacy:** Construct 2 was retired by Scirra in 2021. For new games please use the [Construct 3 addon](https://github.com/MonetizeGame/GameMonetize.com-SDK-Construct3).
+
 This repository contains the GameMonetize.com SDK for HTML5 Construct 2 games. This allows you to display advertisements in the games published within the GameMonetize.com network. https://GameMonetize.com
 
 
